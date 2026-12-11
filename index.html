@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>Ave Mujica 曲目鑑賞與世界觀導覽網</title>
+    <style type="text/css">
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0D0B12;
+            color: #EBEBF0;
+            font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        #container {
+            max-width: 1920px;
+            width: 100%;
+            margin: 0 auto;
+            background-color: #13101C;
+            border-left: 1px solid #2A2438;
+            border-right: 1px solid #2A2438;
+            box-sizing: border-box;
+        }
+
+        .page_radio {
+            display: none;
+        }
+
+        #header {
+            background-color: #1A1624;
+            border-bottom: 3px solid #9E2248;
+            padding: 20px 0 22px 0;
+            text-align: center;
+        }
+
+        .banner_img {
+            display: block;
+            margin: 0 auto 18px auto;
+            max-width: 1560px;
+            width: 100%;
+            height: auto;
+            border: 1px solid #C4A46E;
+            background-color: #0D0B12;
+            box-sizing: border-box;
+        }
+
+        #header h1 {
+            margin: 0;
+            color: #C4A46E;
+            font-size: 34px;
+            letter-spacing: 3px;
+        }
+
+        #header p {
+            margin: 8px 0 0 0;
+            color: #B8B2C8;
+            font-size: 15px;
+        }
+
+        #nav_bar {
+            background-color: #9E2248;
+            height: 46px;
+        }
+
+        #nav_bar ul {
+            margin: 0;
+            padding: 0;
+            list-style-type: none;
+        }
+
+        #nav_bar ul li {
+            float: left;
+            width: 25%;
+            text-align: center;
+        }
+
+        #nav_bar ul li label,
+        #nav_bar ul li a {
+            display: block;
+            line-height: 46px;
+            color: #EBEBF0;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            border-right: 1px solid #7A1836;
+            cursor: pointer;
+        }
+
+        #nav_bar ul li:last-child a {
+            border-right: none;
+        }
+
+        #nav_bar ul li label:hover,
+        #nav_bar ul li a:hover {
+            background-color: #1A1624;
+            color: #C4A46E;
+        }
+
+        #sidebar {
+            float: left;
+            width: 320px;
+            padding: 25px;
+            background-color: #161220;
+            box-sizing: border-box;
+        }
+
+        #sidebar h3 {
+            color: #C4A46E;
+            border-bottom: 1px solid #9E2248;
+            padding-bottom: 8px;
+            margin-top: 0;
+            font-size: 18px;
+        }
+
+        .side_menu {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .side_menu li {
+            margin-bottom: 10px;
+        }
+
+        .side_menu li label {
+            display: block;
+            padding: 10px 14px;
+            background-color: #1A1624;
+            color: #EBEBF0;
+            border-left: 4px solid #9E2248;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .side_menu li label:hover {
+            background-color: #9E2248;
+            color: #FFFFFF;
+        }
+
+        .side_card {
+            margin-top: 25px;
+            background-color: #1A1624;
+            border: 1px solid #2E2740;
+            padding: 14px;
+        }
+
+        .side_tag {
+            display: inline-block;
+            background-color: #262036;
+            color: #C4A46E;
+            border: 1px solid #554A6E;
+            font-size: 12px;
+            padding: 3px 8px;
+            margin: 0 6px 6px 0;
+        }
+
+        #content {
+            float: left;
+            width: calc(100% - 320px);
+            padding: 30px 40px;
+            box-sizing: border-box;
+            min-height: 560px;
+        }
+
+        .page_panel {
+            display: none;
+        }
+
+        #tab_songs:checked ~ #container #panel_songs,
+        #tab_members:checked ~ #container #panel_members,
+        #tab_extension:checked ~ #container #panel_extension {
+            display: block;
+        }
+
+        #tab_songs:checked ~ #container #nav_bar label[for="tab_songs"],
+        #tab_members:checked ~ #container #nav_bar label[for="tab_members"],
+        #tab_extension:checked ~ #container #nav_bar label[for="tab_extension"] {
+            background-color: #1A1624;
+            color: #C4A46E;
+        }
+
+        .section_title {
+            color: #C4A46E;
+            border-left: 5px solid #9E2248;
+            padding-left: 12px;
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .song_card {
+            background-color: #1A1624;
+            border: 1px solid #2E2740;
+            padding: 20px;
+            margin-bottom: 22px;
+        }
+
+        .song_card:hover {
+            border-color: #C4A46E;
+        }
+
+        .song_cover {
+            float: left;
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border: 1px solid #C4A46E;
+            background-color: #0D0B12;
+        }
+
+        .song_info {
+            float: right;
+            width: calc(100% - 205px);
+        }
+
+        .song_info h3 {
+            margin: 8px 0 10px 0;
+            color: #C4A46E;
+            font-size: 22px;
+        }
+
+        .song_info p {
+            margin: 6px 0;
+            font-size: 15px;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #9E2248;
+            color: #FFFFFF;
+            font-size: 13px;
+            padding: 3px 10px;
+            margin-right: 8px;
+        }
+
+        .tag_mygo {
+            display: inline-block;
+            background-color: #3388BB;
+            color: #FFFFFF;
+            font-size: 13px;
+            padding: 3px 10px;
+            margin-right: 8px;
+        }
+
+        .highlight_gold {
+            color: #C4A46E;
+            font-weight: bold;
+        }
+
+        .highlight_red {
+            color: #E85D88;
+            font-weight: bold;
+        }
+
+        .btn_listen {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 7px 16px;
+            background-color: #262036;
+            color: #C4A46E;
+            border: 1px solid #C4A46E;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn_listen:hover {
+            background-color: #C4A46E;
+            color: #0D0B12;
+            font-weight: bold;
+        }
+
+        .member_box {
+            background-color: #1A1624;
+            padding: 18px;
+            margin-bottom: 18px;
+            border-left: 6px solid #C4A46E;
+        }
+
+        .member_img {
+            float: left;
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border: 1px solid #554A6E;
+            background-color: #0D0B12;
+        }
+
+        .member_info {
+            float: right;
+            width: calc(100% - 165px);
+        }
+
+        .member_info h3 {
+            margin: 0 0 8px 0;
+            color: #EBEBF0;
+            font-size: 20px;
+        }
+
+        .member_info p {
+            margin: 6px 0;
+            font-size: 15px;
+        }
+
+        .ext_card {
+            background-color: #1A1624;
+            border: 1px solid #2E2740;
+            border-left: 6px solid #3388BB;
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .ext_card:hover {
+            border-color: #3388BB;
+        }
+
+        .ext_img {
+            float: left;
+            width: 240px;
+            height: 160px;
+            object-fit: cover;
+            border: 1px solid #3388BB;
+            background-color: #0D0B12;
+        }
+
+        .ext_info {
+            float: right;
+            width: calc(100% - 265px);
+        }
+
+        .ext_info h3 {
+            margin: 8px 0 10px 0;
+            color: #88CCEE;
+            font-size: 22px;
+        }
+
+        .ext_info p {
+            margin: 6px 0;
+            font-size: 15px;
+        }
+
+        .ext_list {
+            margin: 10px 0 12px 20px;
+            padding: 0;
+            font-size: 15px;
+            color: #EBEBF0;
+        }
+
+        .ext_list li {
+            margin-bottom: 6px;
+        }
+
+        .btn_mygo {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 8px 18px;
+            background-color: #1B2E3D;
+            color: #88CCEE;
+            border: 1px solid #3388BB;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .btn_mygo:hover {
+            background-color: #3388BB;
+            color: #FFFFFF;
+        }
+
+        .clear_box {
+            clear: both;
+        }
+
+        #footer {
+            clear: both;
+            background-color: #1A1624;
+            border-top: 2px solid #9E2248;
+            text-align: center;
+            padding: 18px;
+            font-size: 14px;
+            color: #9E97B0;
+        }
+    </style>
+</head>
+<body>
+
+<input type="radio" name="page_switch" id="tab_songs" class="page_radio" checked>
+<input type="radio" name="page_switch" id="tab_members" class="page_radio">
+<input type="radio" name="page_switch" id="tab_extension" class="page_radio">
+
+<div id="container">
+    <div id="header">
+        <img class="banner_img" src="images/banner.jpg" alt="Ave Mujica 主視覺 Banner" />
+        <h1>AVE MUJICA｜曲目鑑賞與世界觀導覽網</h1>
+        <p>交響金屬 × 哥德舞台美學 ｜ 沉浸式曲目解析與意象檢索微網站</p>
+    </div>
+
+    <div id="nav_bar">
+        <ul>
+            <li><label for="tab_songs">1. 曲目鑑賞總覽</label></li>
+            <li><label for="tab_members">2. 成員代號與意象</label></li>
+            <li><label for="tab_extension">3. 作品延伸（MyGO!!!!!）</label></li>
+            <li><a href="https://www.youtube.com/@bang_dream_AveMujica" target="_blank">官方 YouTube 頻道 ↗</a></li>
+        </ul>
+    </div>
+
+    <div id="sidebar">
+        <h3>分頁切換</h3>
+        <ul class="side_menu">
+            <li><label for="tab_songs">首頁 / 曲目鑑賞總覽</label></li>
+            <li><label for="tab_members">成員代號與意象</label></li>
+            <li><label for="tab_extension">作品延伸（MyGO!!!!!）</label></li>
+        </ul>
+
+        <h3 style="margin-top: 25px;">世界觀簡介</h3>
+        <p style="font-size: 14px; color: #B8B2C8;">
+            以<span class="highlight_gold">「假面舞會」</span>與<span class="highlight_red">「人偶劇」</span>為核心概念，五位成員戴上面具隱藏真實姓名，在交響樂與重金屬編曲中演繹悲劇與秘密。
+        </p>
+
+        <div class="side_card">
+            <h3 style="font-size: 16px; margin-bottom: 10px;">核心關鍵字</h3>
+            <div>
+                <span class="side_tag">#交響金屬</span>
+                <span class="side_tag">#假面舞會</span>
+                <span class="side_tag">#人偶劇</span>
+                <span class="side_tag">#月海代號</span>
+            </div>
+            <p style="font-size: 13px; color: #B8B2C8; margin: 10px 0 0 0;">
+                <b>入門建議：</b>先聽〈Ave Mujica〉抓出舞台氛圍，再對照〈Symbol I : △〉與〈Symbol II : ▽〉的曲風反差。
+            </p>
+        </div>
+    </div>
+
+    <div id="content">
+
+        <div class="page_panel" id="panel_songs">
+            <h2 class="section_title">一、精選代表曲目鑑賞</h2>
+            <p style="font-size: 15px; color: #B8B2C8;">每首曲目皆拆分為「曲風亮點」、「核心意象」與「故事線關聯」，搭配官方試聽連結同步體驗。</p>
+
+            <div class="song_card">
+                <img class="song_cover" src="images/song1.jpg" alt="Ave Mujica 封面" />
+                <div class="song_info">
+                    <span class="tag">出道代表作</span> <span class="tag">交響金屬</span>
+                    <h3>〈Ave Mujica〉</h3>
+                    <p><b>【曲風與編曲亮點】</b>莊嚴的管風琴與弦樂開場，隨即轉入厚重的雙踏鼓點與高亢主唱聲線，展現強烈的哥德教堂儀式感。</p>
+                    <p><b>【歌詞核心意象】</b>反覆吟唱的「歡迎來到假面舞會」，象徵成員戴上面具、捨棄過去身份，在黑暗中尋求共犯的決心。</p>
+                    <p><b>【故事線關聯】</b>樂團初次正式登台的宣言曲，確立五人「共犯結構」與舞台劇式世界觀的起點。</p>
+                    <a class="btn_listen" href="https://www.youtube.com/results?search_query=Ave+Mujica+MV" target="_blank">▶ 前往 YouTube 試聽官方 MV</a>
+                </div>
+                <div class="clear_box"></div>
+            </div>
+
+            <div class="song_card">
+                <img class="song_cover" src="images/song2.jpg" alt="Masquerade Rhapsody Request 封面" />
+                <div class="song_info">
+                    <span class="tag">戲劇張力</span> <span class="tag">華爾滋節奏</span>
+                    <h3>〈Mas?uerade Rhapsody Re?uest〉</h3>
+                    <p><b>【曲風與編曲亮點】</b>融入三拍子華爾滋舞曲律動與急促的吉他 Riff，營造出華麗卻帶點瘋狂的宮廷舞會氛圍。</p>
+                    <p><b>【歌詞核心意象】</b>歌名中的問號暗示「真實與謊言的界線」，面具之下究竟是救贖還是更深的囚籠。</p>
+                    <p><b>【故事線關聯】</b>對應成員們表面上華麗演出、私底下卻各自背負家庭與人際裂痕的雙面性。</p>
+                    <a class="btn_listen" href="https://www.youtube.com/results?search_query=Masquerade+Rhapsody+Request+Ave+Mujica" target="_blank">▶ 前往 YouTube 試聽官方 MV</a>
+                </div>
+                <div class="clear_box"></div>
+            </div>
+
+            <div class="song_card">
+                <img class="song_cover" src="images/song3.jpg" alt="Symbol I 封面" />
+                <div class="song_info">
+                    <span class="tag">元素象徵</span> <span class="tag">疾走感金屬</span>
+                    <h3>〈Symbol I : △〉（火之象徵）</h3>
+                    <p><b>【曲風與編曲亮點】</b>高速雙踩與銳利的電吉他主奏貫穿全曲，是現場演出中最具爆發力與燃燒感的曲目之一。</p>
+                    <p><b>【歌詞核心意象】</b>鍊金術符號「△」代表<span class="highlight_red">「火」</span>，象徵燃盡一切執念、不顧後果向前衝撞的熾熱情感。</p>
+                    <p><b>【故事線關聯】</b>開啟四大元素系列首章，描繪角色在絕境中仍試圖抓住一絲光芒的掙扎。</p>
+                    <a class="btn_listen" href="https://www.youtube.com/results?search_query=Ave+Mujica+Symbol+I" target="_blank">▶ 前往 YouTube 試聽官方 MV</a>
+                </div>
+                <div class="clear_box"></div>
+            </div>
+
+            <div class="song_card">
+                <img class="song_cover" src="images/song4.jpg" alt="Symbol II 封面" />
+                <div class="song_info">
+                    <span class="tag">元素象徵</span> <span class="tag">抒情敘事</span>
+                    <h3>〈Symbol II : ▽〉（水之象徵）</h3>
+                    <p><b>【曲風與編曲亮點】</b>收斂狂暴的失真音色，以鋼琴與清澈的吉他分解和弦鋪陳，襯托出細膩且具穿透力的歌聲。</p>
+                    <p><b>【歌詞核心意象】</b>符號「▽」代表<span class="highlight_gold">「水」</span>，意象圍繞著沉沒、眼淚與無法向他人傾訴的孤獨感。</p>
+                    <p><b>【故事線關聯】</b>展現樂團脆弱內斂的一面，與〈Symbol I : △〉形成冰與火的強烈對比。</p>
+                    <a class="btn_listen" href="https://www.youtube.com/results?search_query=Ave+Mujica+Symbol+II" target="_blank">▶ 前往 YouTube 試聽官方 MV</a>
+                </div>
+                <div class="clear_box"></div>
+            </div>
+
+            <div class="song_card">
+                <img class="song_cover" src="images/song5.jpg" alt="Black Birthday 封面" />
+                <div class="song_info">
+                    <span class="tag">序章故事</span> <span class="tag">哥德搖滾</span>
+                    <h3>〈Black Birthday〉</h3>
+                    <p><b>【曲風與編曲亮點】</b>厚實的貝斯線條搭配戲劇化的獨白與合唱，節奏沉穩卻充滿壓迫感。</p>
+                    <p><b>【歌詞核心意象】</b>「黑色的生日」象徵舊自我的死亡與人偶的新生，從這一刻起不再屬於過去的世界。</p>
+                    <p><b>【故事線關聯】</b>對應動畫劇情中樂團正式結成、五人告別過往日常的重要轉折。</p>
+                    <a class="btn_listen" href="https://www.youtube.com/results?search_query=Ave+Mujica+Black+Birthday" target="_blank">▶ 前往 YouTube 試聽官方 MV</a>
+                </div>
+                <div class="clear_box"></div>
+            </div>
+
+            <div class="song_card">
+                <img class="song_cover" src="images/song6.jpg" alt="Choir S Choir 封面" />
+                <div class="song_info">
+                    <span class="tag">舞台劇美學</span> <span class="tag">唱詩班合聲</span>
+                    <h3>〈Choir‘S’Choir〉</h3>
+                    <p><b>【曲風與編曲亮點】</b>結合聖詠式的多聲部和聲與重型節奏，宛如在幽暗歌劇院中上演的木偶戲。</p>
+                    <p><b>【歌詞核心意象】</b>被絲線操縱的人偶與觀賞悲劇的觀眾，反諷人們在面具底下才敢吐露真心。</p>
+                    <p><b>【故事線關聯】</b>強化 Ave Mujica「劇中劇」的現場演出定位，每首歌皆是舞台劇的一幕。</p>
+                    <a class="btn_listen" href="https://www.youtube.com/results?search_query=Ave+Mujica+Choir+S+Choir" target="_blank">▶ 前往 YouTube 試聽官方 MV</a>
+                </div>
+                <div class="clear_box"></div>
+            </div>
+        </div>
+
+        <div class="page_panel" id="panel_members">
+            <h2 class="section_title">二、成員代號、面具與花語意象對照</h2>
+            <p style="font-size: 15px; color: #B8B2C8;">五位成員的藝名皆源自拉丁語「月海（Mare）」的名稱，象徵每人內心被掩蓋的情感缺口。</p>
+
+            <div class="member_box" style="border-left-color: #7799CC;">
+                <img class="member_img" src="images/oblivionis.jpg" alt="Oblivionis" />
+                <div class="member_info">
+                    <h3>Oblivionis（遺忘）｜ 鍵盤手 / 豐川祥子</h3>
+                    <p><b>【舞台定位】</b>樂團的世界觀構築者與人偶劇的編劇，戴著半遮面具主導整場假面舞會。</p>
+                    <p><b>【象徵意象】</b>「遺忘」——試圖將過去的榮光與傷痛徹底封存，以高傲冷靜的姿態重塑新舞台。</p>
+                </div>
+                <div class="clear_box"></div>
+            </div>
+
+            <div class="member_box" style="border-left-color: #BB9955;">
+                <img class="member_img" src="images/doloris.jpg" alt="Doloris" />
+                <div class="member_info">
+                    <h3>Doloris（悲傷）｜ 主唱兼吉他手 / 三角初華</h3>
+                    <p><b>【舞台定位】</b>以極具戲劇張力的歌聲引領觀眾進入世界觀的核心主唱。</p>
+                    <p><b>【象徵意象】</b>「悲傷」——在璀璨聚光燈與渴望被理解的孤寂之間擺盪。</p>
+                </div>
+                <div class="clear_box"></div>
+            </div>
+
+            <div class="member_box" style="border-left-color: #779977;">
+                <img class="member_img" src="images/mortis.jpg" alt="Mortis" />
+                <div class="member_info">
+                    <h3>Mortis（死亡）｜ 吉他手 / 若葉睦</h3>
+                    <p><b>【舞台定位】</b>沉默寡言卻精準執行演奏的人偶，展現最具靜謐感與反差張力的舞台氣質。</p>
+                    <p><b>【象徵意象】</b>「死亡」——如同失去語言能力卻依然舞動的精緻人偶。</p>
+                </div>
+                <div class="clear_box"></div>
+            </div>
+
+            <div class="member_box" style="border-left-color: #556688;">
+                <img class="member_img" src="images/timoris.jpg" alt="Timoris" />
+                <div class="member_info">
+                    <h3>Timoris（恐懼）｜ 貝斯手 / 八幡海鈴</h3>
+                    <p><b>【舞台定位】</b>以冷靜精準的低音支撐全團節奏的職人樂手。</p>
+                    <p><b>【象徵意象】</b>「恐懼」——害怕失去歸屬與信任，因此選擇保持距離、戴上面具。</p>
+                </div>
+                <div class="clear_box"></div>
+            </div>
+
+            <div class="member_box" style="border-left-color: #AA4477;">
+                <img class="member_img" src="images/amoris.jpg" alt="Amoris" />
+                <div class="member_info">
+                    <h3>Amoris（愛戀）｜ 鼓手 / 祐天寺若麥</h3>
+                    <p><b>【舞台定位】</b>華麗張揚、負責點燃舞台氣氛與節奏爆發力的鼓手。</p>
+                    <p><b>【象徵意象】</b>「愛戀」——渴望被眾人注視與喜愛，將野心化為舞台上的能量。</p>
+                </div>
+                <div class="clear_box"></div>
+            </div>
+        </div>
+
+        <div class="page_panel" id="panel_extension">
+            <h2 class="section_title">三、作品延伸：前作《BanG Dream! It's MyGO!!!!!》專題聯動</h2>
+            <p style="font-size: 15px; color: #B8B2C8;">Ave Mujica 的故事起點與角色糾葛皆承接自前作《BanG Dream! It's MyGO!!!!!》，以下提供同班同學製作的 MyGO!!!!! 主題網站延伸導覽。</p>
+
+            <div class="ext_card">
+                <img class="ext_img" src="images/mygo_preview.jpg" alt="MyGO!!!!! 主題網站預覽圖" />
+                <div class="ext_info">
+                    <span class="tag_mygo">前作故事起點</span> <span class="tag">專題友站聯動</span>
+                    <h3>《BanG Dream! It's MyGO!!!!!》主題導覽網站</h3>
+                    <p><b>【作品背景與關聯】</b>《It's MyGO!!!!!》描繪「CRYCHIC」解散後，成員各自走向不同道路的青春迷惘與碰撞——其中豐川祥子、若葉睦等人的抉擇，也直接促成了日後 Ave Mujica 的誕生。</p>
+                    <ul class="ext_list">
+                        <li><b>樂風與氛圍對比：</b>相較於 Ave Mujica 華麗沉重的「交響金屬與假面人偶劇」，MyGO!!!!! 以直率吶喊的「情感龐克搖滾」正面剖開人際傷痕。</li>
+                        <li><b>建議閱讀順序：</b>先透過前作了解角色分道揚鑣的始末，再回到本站對照戴上面具後的歌詞意象，更能體會兩團之間的鏡像呼應。</li>
+                    </ul>
+                    <a class="btn_mygo" href="請在此貼上你朋友網站的網址" target="_blank">↗ 前往MyGO!!!!! 主題網站</a>
+                </div>
+                <div class="clear_box"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="footer">
+        Ave Mujica 曲目鑑賞與世界觀導覽網
+    </div>
+</div>
+
+</body>
+</html>
